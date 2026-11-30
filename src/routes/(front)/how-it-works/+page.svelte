@@ -33,55 +33,51 @@
 	<div class="relative">
 		<FrontHeader active="how" />
 
-		<section class="container pt-6 pb-8 md:pt-14 md:pb-10 text-center">
-			<h1 class="font-hero font-bold italic text-4xl sm:text-5xl md:text-7xl leading-none">
-				HOW IT <span class="text-green">WORKS</span>
-			</h1>
-			<p class="mt-4 text-white/75 text-sm sm:text-base md:text-lg max-w-xl mx-auto px-1">
-				{#if lang === 'ar'}
-					فيديوهات قصيرة — نفس دروس التطبيق.
-				{:else}
-					Short tutorial videos — the same ones as in the app.
-				{/if}
-			</p>
+		<section
+			class="container relative pt-6 pb-6 md:pt-14 md:pb-8"
+			dir={lang === 'ar' ? 'rtl' : 'ltr'}
+		>
+			<!-- Physical top-right on EN and AR (not logical end) so it never clips -->
+			<div
+				class="absolute top-6 right-4 md:top-14 md:right-6 z-10 flex gap-1 bg-white/5 rounded-xl p-1 border border-white/10 shadow-sm"
+				dir="ltr"
+			>
+				<button
+					type="button"
+					class="min-w-10 px-3 py-1.5 rounded-lg text-xs font-bold {lang === 'en'
+						? 'bg-green text-black'
+						: 'text-white/70'}"
+					onclick={() => (lang = 'en')}>EN</button
+				>
+				<button
+					type="button"
+					class="min-w-10 px-3 py-1.5 rounded-lg text-xs font-bold {lang === 'ar'
+						? 'bg-green text-black'
+						: 'text-white/70'}"
+					onclick={() => (lang = 'ar')}>AR</button
+				>
+			</div>
+
+			<div class="text-center px-1 pt-10 sm:pt-2 md:pt-0">
+				<h1 class="font-hero font-bold italic text-4xl sm:text-5xl md:text-7xl leading-none">
+					{#if lang === 'ar'}
+						كيف <span class="text-green">يعمل</span>
+					{:else}
+						HOW IT <span class="text-green">WORKS</span>
+					{/if}
+				</h1>
+				<p class="mt-4 text-white/75 text-sm sm:text-base md:text-lg max-w-xl mx-auto">
+					{#if lang === 'ar'}
+						فيديوهات قصيرة — نفس دروس التطبيق.
+					{:else}
+						Short tutorial videos — the same ones as in the app.
+					{/if}
+				</p>
+			</div>
 		</section>
 
 		{#if data.tutorials?.length}
 			<section class="container pb-14" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-				<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
-					<div class="text-center sm:text-start">
-						<h2 class="font-hero font-bold italic text-3xl md:text-4xl leading-none">
-							{#if lang === 'ar'}
-								شاهد <span class="text-green">كيف يعمل</span>
-							{:else}
-								WATCH <span class="text-green">HOW IT WORKS</span>
-							{/if}
-						</h2>
-						<p class="mt-2 text-white/70 text-sm max-w-xl">
-							{#if lang === 'ar'}
-								فيديوهات قصيرة داخل التطبيق وعلى الموقع — بدون زيادة حجم التحميل.
-							{:else}
-								Short in-app tutorials (same videos as the app). Streamed — not inside the APK.
-							{/if}
-						</p>
-					</div>
-					<div class="flex gap-1 bg-white/5 rounded-xl p-1 self-center sm:self-auto">
-						<button
-							type="button"
-							class="px-3 py-1.5 rounded-lg text-xs font-bold {lang === 'en'
-								? 'bg-green text-black'
-								: 'text-white/70'}"
-							onclick={() => (lang = 'en')}>EN</button
-						>
-						<button
-							type="button"
-							class="px-3 py-1.5 rounded-lg text-xs font-bold {lang === 'ar'
-								? 'bg-green text-black'
-								: 'text-white/70'}"
-							onclick={() => (lang = 'ar')}>AR</button
-						>
-					</div>
-				</div>
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					{#each data.tutorials as t (t.id)}
 						<article
@@ -122,12 +118,14 @@
 									</button>
 								{/if}
 							</div>
-							<div class="p-3 space-y-1">
-								<h3 class="font-semibold text-sm leading-snug">
+							<div class="p-3.5 space-y-1.5">
+								<h3 class="font-bold text-base md:text-lg leading-snug text-white">
 									{lang === 'ar' ? t.titleAr : t.titleEn}
 								</h3>
 								{#if t.durationSeconds}
-									<p class="text-xs text-white/50">{formatDuration(t.durationSeconds)}</p>
+									<p class="text-sm font-medium text-green/90 tabular-nums">
+										{formatDuration(t.durationSeconds)}
+									</p>
 								{/if}
 							</div>
 						</article>
@@ -136,7 +134,11 @@
 			</section>
 		{:else}
 			<section class="container pb-14 text-center text-white/60 text-sm">
-				Tutorial videos will appear here shortly.
+				{#if lang === 'ar'}
+					ستظهر فيديوهات الشرح هنا قريباً.
+				{:else}
+					Tutorial videos will appear here shortly.
+				{/if}
 			</section>
 		{/if}
 
