@@ -15,7 +15,7 @@
 				Privacy <span class="text-green">Policy</span>
 			</h1>
 			<p class="text-white/55 text-sm">Effective Date: 3 September 2026</p>
-			<p class="text-white/55 text-sm">Last Updated: 3 September 2026</p>
+			<p class="text-white/55 text-sm">Last Updated: 20 November 2026</p>
 			<p class="text-white/65 text-sm">{content.operator}</p>
 			<p class="text-xs text-white/45">18+ only. Terms apply.</p>
 		</header>
@@ -111,10 +111,24 @@
 					When one participant disputes a submitted result, the evidence provided by both sides may
 					be reviewed by authorized AT7ADAK administrators or moderators. AT7ADAK may use this
 					information to determine the outcome of a dispute, enforce platform rules, and protect the
-					integrity of competitions.
+					integrity of competitions. Related match chat may also be reviewed as read-only evidence.
 				</p>
 
-				<h3 class="font-semibold text-white pt-2">E. Wallet and Transaction Information</h3>
+				<h3 class="font-semibold text-white pt-2">E. Messaging (Match Chat, DMs, Team Chat)</h3>
+				<ul class="list-disc pl-5 space-y-1">
+					<li>Message content</li>
+					<li>Sender and recipient identifiers</li>
+					<li>Match, conversation, or team context</li>
+					<li>Timestamps</li>
+					<li>Content reports submitted by users</li>
+				</ul>
+				<p>
+					Messaging is provided so players can coordinate matches and communicate. Message content is
+					visible to the intended participants. AT7ADAK may apply basic filtering and may store
+					reports of offensive content for moderator review.
+				</p>
+
+				<h3 class="font-semibold text-white pt-2">F. Wallet and Transaction Information</h3>
 				<ul class="list-disc pl-5 space-y-1">
 					<li>Deposits</li>
 					<li>Withdrawals</li>
@@ -280,6 +294,9 @@
 				<ul class="list-disc pl-5 space-y-1">
 					<li>Profile pictures</li>
 					<li>Team-related content</li>
+					<li>Match chat messages</li>
+					<li>Direct messages (DMs)</li>
+					<li>Team chat messages</li>
 					<li>Match screenshots</li>
 					<li>Match photos</li>
 					<li>Match videos</li>
@@ -287,10 +304,22 @@
 					<li>Written dispute explanations</li>
 				</ul>
 				<p>
-					Users are responsible for ensuring that content they upload complies with AT7ADAK rules and
-					applicable law. AT7ADAK may review, restrict, remove, or retain content where reasonably
-					necessary to enforce platform rules, resolve disputes, protect users, prevent fraud, or
-					comply with legal requirements.
+					Users are responsible for ensuring that content they upload or send complies with AT7ADAK
+					rules and applicable law. AT7ADAK may apply basic automatic filtering to chat messages and
+					may review, restrict, remove, or retain content where reasonably necessary to enforce
+					platform rules, resolve disputes, protect users, prevent fraud, or comply with legal
+					requirements.
+				</p>
+				<p>
+					Users can report offensive or inappropriate messages from Match Chat and DMs (and team
+					chat) using Report Content in the app. Authorized administrators or moderators review
+					reports and may take action against accounts or content.
+				</p>
+				<p>
+					When a match is disputed or needs review, authorized administrators may review match
+					evidence submitted by users and related match chat history (read-only) to determine
+					outcomes and protect competition integrity. Access to match chat for evidence may be
+					logged.
 				</p>
 			</section>
 

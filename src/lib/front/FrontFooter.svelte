@@ -24,8 +24,9 @@
 			<a href="/" class="hover:text-green trans py-1">Home</a>
 			<a href="/how-it-works" class="hover:text-green trans py-1">How It Works</a>
 			<a href="/download" class="hover:text-green trans py-1">Download</a>
-			<a href="/privacy" class="hover:text-green trans py-1">Privacy Policy</a>
-			<a href="/terms" class="hover:text-green trans py-1">Terms &amp; Conditions</a>
+			<a href="https://legal.at7adak.com/privacy-policy" class="hover:text-green trans py-1">Privacy Policy</a>
+			<a href="https://legal.at7adak.com/terms-and-conditions" class="hover:text-green trans py-1">Terms &amp; Conditions</a>
+			<a href="https://legal.at7adak.com/legal-disclaimer" class="hover:text-green trans py-1">Legal Disclaimer</a>
 			<a href="/fair-play" class="hover:text-green trans py-1">Fair Play</a>
 			<a href="/withdrawal-limits" class="hover:text-green trans py-1">Withdrawal Limits</a>
 			<a href="/contact" class="hover:text-green trans py-1">Contact / Support</a>
