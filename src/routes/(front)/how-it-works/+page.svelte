@@ -123,7 +123,7 @@
 									{lang === 'ar' ? t.titleAr : t.titleEn}
 								</h3>
 								{#if t.durationSeconds}
-									<p class="text-sm font-medium text-green/90 tabular-nums">
+									<p class="text-sm font-semibold text-green tabular-nums tracking-wide">
 										{formatDuration(t.durationSeconds)}
 									</p>
 								{/if}
