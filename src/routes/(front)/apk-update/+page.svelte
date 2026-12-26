@@ -7,6 +7,7 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props()
 
 	let unlocking = $state(false)
+	let unlockError = $state('')
 	let uploading = $state(false)
 	let uploadPercent = $state(0)
 	let uploadLoaded = $state(0)
@@ -20,6 +21,23 @@
 	function formatMb(bytes: number) {
 		if (!bytes) return '0 MB'
 		return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+	}
+
+	function unlockFailureMessage(result: {
+		type: string
+		status?: number
+		data?: { message?: string }
+		error?: { message?: string }
+	}) {
+		if (result.type === 'failure') {
+			return result.data?.message || 'Wrong update password'
+		}
+		const raw = result.error?.message || ''
+		if (/cross-site|forbidden/i.test(raw) || result.status === 403) {
+			return 'Could not validate the update password. Open https://www.at7adak.com/apk-update and try again.'
+		}
+		if (result.status === 401) return 'Wrong update password'
+		return raw || 'Could not validate the update password. Try again.'
 	}
 
 	function onApkPicked(e: Event) {
@@ -149,12 +167,12 @@
 			</p>
 		</div>
 
-		{#if form?.message}
-			<div
-				class="rounded-xl border px-4 py-3 text-sm {form.ok
-					? 'border-green/40 bg-green/10'
-					: 'border-red/40 bg-red/10'}"
-			>
+		{#if unlockError || (form?.message && !form.ok)}
+			<div class="rounded-xl border border-red/40 bg-red/10 px-4 py-3 text-sm" role="alert">
+				{unlockError || form?.message}
+			</div>
+		{:else if form?.message}
+			<div class="rounded-xl border border-green/40 bg-green/10 px-4 py-3 text-sm">
 				{form.message}
 			</div>
 		{/if}
@@ -182,9 +200,20 @@
 					class="space-y-4"
 					use:enhance={() => {
 						unlocking = true
-						return async ({ update }) => {
-							await update()
-							unlocking = false
+						unlockError = ''
+						return async ({ result, update }) => {
+							try {
+								if (result.type === 'failure' || result.type === 'error') {
+									unlockError = unlockFailureMessage(result)
+									await update({ reset: false })
+								} else {
+									await update()
+								}
+							} catch {
+								unlockError = 'Could not validate the update password. Try again.'
+							} finally {
+								unlocking = false
+							}
 						}
 					}}
 				>
@@ -195,6 +224,7 @@
 						placeholder="APK update password"
 						class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-2.5"
 						autocomplete="current-password"
+						aria-invalid={unlockError ? 'true' : undefined}
 					/>
 					<button
 						type="submit"

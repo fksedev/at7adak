@@ -56,7 +56,10 @@ export const actions: Actions = {
 		}
 
 		const form = await request.formData()
-		const password = String(form.get('password') || '')
+		const password = String(form.get('password') || '').trim()
+		if (!password) {
+			return fail(400, { message: 'Enter the update password' })
+		}
 		if (password !== secret) {
 			return fail(401, { message: 'Wrong update password' })
 		}

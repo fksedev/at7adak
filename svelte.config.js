@@ -8,6 +8,9 @@ const config = {
 	},
 	kit: {
 		adapter: adapter({ out: 'build' }),
+		csrf: {
+			trustedOrigins: ['https://at7adak.com', 'https://www.at7adak.com']
+		},
 		typescript: {
 			config: (config) => ({
 				...config,
